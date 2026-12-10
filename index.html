@@ -31,21 +31,20 @@
     </script>
 
     <!-- ========================================================== -->
-    <!-- 3. ONESIGNAL SDK V16 (100% NA RAIZ tedesqui.github.io)     -->
+    <!-- 3. ONESIGNAL SDK V16 (SNIPPET OFICIAL DO PAINEL)           -->
     <!-- ========================================================== -->
     <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
     <script>
-        window.OneSignalDeferred = window.OneSignalDeferred || [];
-        OneSignalDeferred.push(async function(OneSignal) {
-            await OneSignal.init({
-                appId: "eec583ee-d4b1-4e10-a665-a73ba7dce2c8",
-                safari_web_id: "web.onesignal.auto.3431b9a6-8377-4186-9b23-bf65dbb4a731"
-            });
-
-            if (Notification.permission === "granted" && !OneSignal.User.PushSubscription.optedIn) {
-                await OneSignal.User.PushSubscription.optIn();
-            }
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(async function(OneSignal) {
+        await OneSignal.init({
+          appId: "eec583ee-d4b1-4e10-a665-a73ba7dce2c8",
         });
+
+        if (Notification.permission === "granted" && !OneSignal.User.PushSubscription.optedIn) {
+          await OneSignal.User.PushSubscription.optIn();
+        }
+      });
     </script>
 
     <style>
